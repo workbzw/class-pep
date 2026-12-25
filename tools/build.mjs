@@ -5,8 +5,8 @@ process.chdir(fileURLToPath(new URL('..',import.meta.url)))
 const text=f=>read(f,'utf8')
 const site='site/dist'
 for(const d of ['dist',site,site+'/assets'])mkdirSync(d,{recursive:true})
-const src=text('src/index.html'),css=text('src/style.css')+'\n'+text('src/teacher.css')+'\n'+text('src/workbench.css')+'\n'+text('src/class-tools.css')
-const files={covers:'webp',stadium:'webp',space:'webp',players:'webp',cheers:'webp',rockets:'webp',sport:'woff2',tap:'mp3',hit:'mp3',win:'mp3'}
+const src=text('src/index.html'),css=text('src/style.css')+'\n'+text('src/teacher.css')+'\n'+text('src/workbench.css')+'\n'+text('src/class-tools.css')+'\n'+['quest','quest-prep','quest-battle'].map(f=>text('src/'+f+'.css')).join('\n')
+const files={candyMap:'webp',camp:'webp',forest:'webp',covers:'webp',stadium:'webp',space:'webp',players:'webp',cheers:'webp',rockets:'webp',sport:'woff2',tap:'mp3',hit:'mp3',win:'mp3'}
 const inline={},online={}
 for(const [id,ext] of Object.entries(files)){
  const mime={webp:'image/webp',woff2:'font/woff2',mp3:'audio/mpeg'}[ext]
@@ -18,7 +18,7 @@ for(const [id,ext] of Object.entries(files)){
 }
 const fontData=inline.sport
 delete inline.sport
-const js=['vendor/transfer.min','transfer','banks','lessons','more-lessons','math-lab','activities','stage','poster','teacher','desk-tools','workbench','class-tools','app'].map(f=>text('src/'+f+'.js')).join('\n;\n')
+const js=['vendor/transfer.min','transfer','banks','lessons','more-lessons','math-lab','activities','stage','poster','teacher','desk-tools','workbench','class-tools','quest-book','quest-scene','quest-prep','quest-battle','quest','app'].map(f=>text('src/'+f+'.js')).join('\n;\n')
 const env={window:{}}
 runInNewContext(text('src/lessons.js'),env)
 runInNewContext(text('src/more-lessons.js'),env)
@@ -26,7 +26,7 @@ const lessons=env.window.Lessons
 const licenses=text('art/OFL.txt')+'\n'+text('src/vendor/LICENSES.txt')
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const defaultTitle='元气课堂 · 大屏互动游戏'
-const desc='用答题拔河、火箭竞速和闪电配对给课堂热身。精选小学数学、语文、英语和科学互动练习，支持自编题库、教师判分和离线使用。'
+const desc='和全班一起挑战元气冒险，用答题拔河、火箭竞速和闪电配对给课堂热身。精选小学数学、语文、英语和科学互动练习，支持自编题库、教师判分和离线使用。'
 const shell=src.replace('<title>元气课堂 · 动物运动会</title>','<title>'+defaultTitle+'</title>\n<meta name="class-pack" content="">\n<meta name="referrer" content="no-referrer">')
 const bare=shell.replace('<style>','<style id="all-css">').replace('<script>/*JS*/','<script id="all-js">/*JS*/')+'\n<!--\n'+licenses.replaceAll('-->','-- >')+'\n-->\n'
 const singleJS='const singleFileShell='+JSON.stringify(bare).replaceAll('<','\\u003c')+';\n'+js

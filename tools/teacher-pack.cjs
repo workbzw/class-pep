@@ -52,6 +52,11 @@ async function check(){
    await p.locator('a').nth(3).click()
    await p.waitForSelector('.wb-grades')
    console.log('✓ 离线工作台')
+   await p.goto(guide)
+   await p.locator('a[href$="#adventure"]').click()
+   await p.waitForSelector('.qa-mission')
+   assert.equal(await p.locator('.qa-node').count(),7)
+   console.log('✓ 离线冒险地图和七个关卡')
    for(const [i,[href,title]] of links.entries()){
      // A click from the guide opens a fresh courseware document each time.
      await p.goto(guide)

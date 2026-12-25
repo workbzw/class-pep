@@ -111,7 +111,8 @@ function Workbench({screen,btn,ico,esc,logo,fullscreenBtn,audioBtn,openModal,clo
    screen.style.setProperty('--wb-park','url("'+new URL(media.stadium,document.baseURI).href+'")');
    screen.style.setProperty('--wb-space','url("'+new URL(media.space,document.baseURI).href+'")');
    screen.innerHTML='<div class="wb-top"><div class="wb-width wb-head">'+btn('wbTab-work',logo(),'wb-brand','返回工作台')+
-    '<div class="wb-nav" role="navigation" aria-label="教师工作台">'+Object.entries(titleFor).map(([id,label],i)=>btn('wbTab-'+id,ico(['home','gallery','heart'][i])+label,'','',attr(tab===id))).join('')+'</div>'+
+    '<div class="wb-nav" role="navigation" aria-label="教师工作台">'+Object.entries(titleFor).map(([id,label],i)=>btn('wbTab-'+id,ico(['home','gallery','heart'][i])+label,'','',attr(tab===id))).join('')+
+      btn('adventure','<svg aria-hidden="true" viewBox="0 0 36 36" stroke="#87420f" stroke-width="1.8" stroke-linejoin="round"><path d="M17 21V3l15 4-15 6" fill="#ff6146"/><path d="M1 32 15 11q2-3 4 0l13 21Z" fill="#40cca2"/><path d="m9 20 6-9q2-3 4 0l6 9-6-1-3 3-3-3Z" fill="white"/><path d="m17 32 9-13 9 13Z" fill="#ffc636"/></svg>元气冒险','wb-adventure')+'</div>'+
     '<div class="wb-actions">'+btn('enterCode',ico('code')+'<span>输入活动码</span>','wb-code','输入活动码')+audioBtn()+fullscreenBtn()+'</div></div></div>'+
     '<div class="wb-width wb-body"><div class="wb-bar">'+(mine?'<h1>我的课堂</h1>':gradePicker())+
     '<label class="wb-search">'+ico('search')+'<input type="search" aria-label="搜索活动、知识点" placeholder="'+(mine?'搜索我的课堂':work?'搜索本年级活动、知识点':'搜索活动、知识点')+'" value="'+esc(q)+'"></label></div>'+
@@ -162,6 +163,6 @@ function Workbench({screen,btn,ico,esc,logo,fullscreenBtn,audioBtn,openModal,clo
    const input=read('yuanqi-math-v3-'+grade,{});
    openMathEditor({openModal,btn,ico,esc,note,grades,grade,input,store,teacher,launch})
  }
- return {open,command,remember,updateList,leave:()=>{lastY=screen.scrollTop}}
+ return {open,command,grade:()=>grade,remember,updateList,leave:()=>{lastY=screen.scrollTop}}
 }
 

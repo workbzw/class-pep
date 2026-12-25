@@ -207,7 +207,7 @@ const Stage = (() => {
     }
   }
   function draw(now){
-    if(page==='desk'){last=now;requestAnimationFrame(draw);return}
+    if(page==='desk'||page==='quest'){last=now;requestAnimationFrame(draw);return}
     const dt=Math.min(.04,Math.max(.001,(now-last)/1000));last=now;
     if(!paused&&!reduce.matches)t+=dt;
     for(let i=0;i<2;i++){

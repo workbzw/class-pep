@@ -128,14 +128,34 @@ function refreshAddress(){
  }
  lastSelection=key;
 }
+let quest=null;
+function leaveAdventure(){
+ if(quest){quest.destroy();quest=null}
+}
+function adventure(){
+ closeModal();leaveAdventure();
+ if(phase==='desk')workspace.leave();
+ phase='quest';session++;run=null;usedDeck=null;lastSelection=null;
+ Stage.setup(config.game,'quest');
+ screen.scrollTop=0;screen.innerHTML='<div id="quest"></div>';
+ if(location.hash!=='#adventure'){
+   try{history.pushState(null,'',webRoot+'#adventure')}catch{}
+ }
+ document.title='元气冒险 · 糖果森林 | 元气课堂';
+ quest=QuestAdventure({mount:$('#quest'),initialGrade:workspace.grade(),esc,ico,sound,note,exit:desk,
+   custom:config.custom?{title:config.customTitle,text:config.custom}:null,
+   chrome:()=>'<div class="qa-chrome">'+audioBtn()+fullscreenBtn()+'</div>'});
+}
 function desk(){
- closeModal();
+ closeModal();leaveAdventure();
+ if(!webRoot&&location.hash==='#adventure'){try{history.replaceState(null,'',location.pathname)}catch{}}
  phase='desk';session++;run=null;usedDeck=null;lastSelection=null;
  if(webRoot){try{history.replaceState(null,'',webRoot)}catch{}}
  document.title='元气课堂 · 教师工作台';
  Stage.setup(config.game,'desk');workspace.open()
 }
 function home(){
+ leaveAdventure();
  if(phase==='desk'){workspace.leave();lastSelection='desk';screen.scrollTop=0}
  refreshAddress();
  closeModal();phase='home';session++;run=null;usedDeck=null;
@@ -443,8 +463,9 @@ function command(act){
  if(k==='grade')return grade(+v);
  if(!['sound','skip'].includes(k))sound('tap',1.1);
  if(k==='desk')return desk();
+ if(k==='adventure')return adventure();
  if(phase==='desk'&&workspace.command(act))return;
- if(teacher.command(act))return;
+ if(phase!=='quest'&&teacher.command(act))return;
  switch(k){
    case 'game':config.game=v;save();home();break;
    case 'banks':bankDialog();break;
@@ -511,6 +532,7 @@ document.addEventListener('keydown',e=>{
  if(window.ClassTools.active)return;
  if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
  unlock();
+ if(phase==='quest')return;
  if(e.key==='Escape'){
    if(dialog)command('close');else if(phase==='play')pause();else if(phase==='ready')home();return;
  }
@@ -532,6 +554,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='play')pause()});
 document.addEventListener('fullscreenchange',()=>{const b=$('[data-do=full]');if(b)b.outerHTML=fullscreenBtn()});
 function visit(){
+ if(location.hash==='#adventure')return adventure();
  try{
    lastSelection=null;
    const activity=kit.incoming();
@@ -544,5 +567,5 @@ function visit(){
  }
 }
 visit();requestAnimationFrame(tick);
-addEventListener('hashchange',()=>{if(location.hash.startsWith('#q=')||['#gallery','#game','#desk'].includes(location.hash))visit()});
+addEventListener('hashchange',()=>{if(phase==='quest'||location.hash.startsWith('#q=')||['#adventure','#gallery','#game','#desk'].includes(location.hash))visit()});
 })();
