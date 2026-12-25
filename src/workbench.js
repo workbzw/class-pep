@@ -2,6 +2,9 @@
 function Workbench({screen,btn,ico,esc,logo,fullscreenBtn,audioBtn,openModal,closeModal,gameName,note,teacher,applyActivity,start,snapshot}){
  const api=Activities, subjects=['全部','数学','语文','英语','科学'], grades=['全部年级',...'一二三四五六'.split('').map(c=>c+'年级')];
  const pref='yuanqi-desk-prefs',recents='yuanqi-recent-lessons';
+ // Keep the web-only footer when the workbench replaces the initial page.
+ const filing=screen.querySelector('.wb-filing');
+ if(filing&&location.hostname==='class.helloworld.today')filing.querySelector('span').hidden=true;
  const read=(key,otherwise)=>{try{return JSON.parse(localStorage.getItem(key))??otherwise}catch{return otherwise}};
  function store(key,data){try{localStorage.setItem(key,JSON.stringify(data))}catch{}}
  let prefs=read(pref,{});
@@ -118,6 +121,7 @@ function Workbench({screen,btn,ico,esc,logo,fullscreenBtn,audioBtn,openModal,clo
     (tab==='library'?'<div role="group" aria-label="按玩法筛选" class="wb-kinds">'+['全部','答题拔河','火箭竞速','闪电配对'].map((s,i)=>btn('gameKind-'+i,(i?ico(['','tug','rocket','pair'][i]):'')+(i?s:'全部玩法'),'','',attr(kind===s))).join('')+'</div>':'')+
     '<div class="wb-grid" aria-live="polite"></div>'+
     (mine?'<p class="wb-tip">'+(view==='saved'?'收藏只保存在这台设备上，可在活动详情里下载到其他电脑使用。':'显示最近使用的内置活动。自编活动可在备课时点爱心收藏。')+'</p>':'')+'</div>';
+   if(filing)screen.append(filing);
    updateList();
    screen.querySelector('.wb-search input').oninput=e=>{q=e.target.value;updateList()};
    screen.scrollTop=lastY;

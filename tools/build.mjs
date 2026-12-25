@@ -37,6 +37,8 @@ write(site+'/offline.html',single)
 write(site+'/assets/app.js',js)
 write(site+'/assets/all.css',css.replace('FONT_FILE','sport.woff2'))
 write(site+'/LICENSES.txt',licenses)
+const footer=text('src/footer.html')
+copy('art/web/public-security.png',site+'/assets/public-security.png')
 const web=shell.replace('<style>/*STYLES*/</style>','<link rel="stylesheet" href="assets/all.css">')
  .replace('/*MEDIA*/{}',()=>JSON.stringify(online)).replace('<script>/*JS*/</script>','<script src="assets/app.js"></script>')
 const names={tug:'答题拔河',rocket:'火箭竞速',pair:'闪电配对'}
@@ -49,7 +51,7 @@ for(const l of [null,...lessons]){
  const extra='<meta name="description" content="'+esc(description)+'">\n<meta property="og:title" content="'+esc(title)+'">\n<meta property="og:description" content="'+esc(description)+'">\n<link rel="icon" href="assets/star.svg" type="image/svg+xml">\n<link rel="preload" href="assets/sport.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="assets/'+(l?.game==='rocket'?'space':'stadium')+'.webp" as="image">'
  const markup=web.replace('<head>','<head>'+(l?'\n<base href="../">':'')).replace(defaultTitle,()=>esc(title)).replace('</head>',()=>extra+'\n</head>')
   .replace('<body>','<body data-activity="'+(l?.id||'')+'">')
-  .replace('<main id="screen"></main>',()=>'<main id="screen"><div class="welcome"><h1>'+esc(title)+'</h1><p>'+esc(description)+'</p><noscript>请启用 JavaScript 开始游戏。</noscript><div>'+indexLinks+'</div></div></main>')
+  .replace('<main id="screen"></main>',()=>'<main id="screen"><div class="welcome"><h1>'+esc(title)+'</h1><p>'+esc(description)+'</p><noscript>请启用 JavaScript 开始游戏。</noscript><div>'+indexLinks+'</div></div>'+footer+'</main>')
  write(folder+'/index.html',markup)
 }
 const logo=text('src/app.js').match(/<svg viewBox="0 0 70 64".*?<\/svg>/)[0]

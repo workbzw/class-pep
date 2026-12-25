@@ -32,6 +32,16 @@ async function test(){
    const p=await setup(),click=id=>act(p,id)
    await p.goto(url)
    await p.waitForSelector('#app.desk .wb-card')
+   const footer=p.locator('footer.wb-filing')
+   assert.deepEqual(await footer.locator('a').evaluateAll(links=>links.map(a=>[a.textContent,a.href,a.target])),[
+     ['京ICP备2022031958号-5','https://beian.miit.gov.cn/','_blank'],
+     ['京公网安备11011402013434号','https://beian.mps.gov.cn/#/query/webSearch?code=11011402013434','_blank']
+   ])
+   assert.ok(await footer.locator('img').evaluate(img=>img.naturalWidth>0))
+   await click('wbTab-mine')
+   assert.equal(await footer.count(),1)
+   await click('wbTab-work')
+   console.log('✓ 页脚备案号、官方查询链接和公安图标')
    const catalog=await p.evaluate(()=>Lessons.map(x=>[x.id,x.title,x.game,x.control]))
    assert.equal(catalog.length,50)
    assert.equal(new Set(catalog.map(row=>row[0])).size,50)
@@ -44,6 +54,7 @@ async function test(){
      assert.equal(await p.locator('.url-bar input').inputValue(),url+id+'/')
      await click('close');await click('start');await click('skip')
      await p.waitForSelector(game==='pair'?'.tile':control==='host'?'#host .question':'#side0 .question')
+     assert.equal(await footer.count(),0)
    }
    assert.deepEqual(errors,[])
    console.log('✓ 50 个主题页逐一加载、生成同款链接并开局')
