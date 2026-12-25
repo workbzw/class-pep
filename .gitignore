@@ -1,0 +1,17 @@
+# Local dependencies and macOS metadata
+node_modules/
+.DS_Store
+
+# Independent Sites deployment checkout
+/site/
+
+# Local working files, deliverables and generated builds
+/masters/
+/screens/
+/outputs/
+/dist/*.zip
+/dist/*.tar.gz
+/dist/*.mp4
+/dist/元气课堂.html
+/dist/老师先看这里.html
+/promo/*.zip
